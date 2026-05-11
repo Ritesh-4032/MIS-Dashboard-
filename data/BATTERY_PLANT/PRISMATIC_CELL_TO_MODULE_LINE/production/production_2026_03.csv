@@ -1,0 +1,21 @@
+Date,Product,Category,Shift,Production_Plan,Production_Actual,Defects,Efficiency_Percent,Downtime_Minutes,Supervisor
+01-03-2026,Prismatic Cell 50Ah,Consumer Goods,A,550,540,8,98.2,11,Victoria Green
+01-03-2026,Prismatic Cell 75Ah,Consumer Goods,B,520,510,10,97.9,13,Edward Harris
+02-03-2026,Prismatic Cell 100Ah,Consumer Goods,A,570,560,9,98.2,10,Regina Lewis
+02-03-2026,Prismatic Cell 50Ah,Consumer Goods,B,540,530,7,98.1,12,Nicholas Taylor
+03-03-2026,Prismatic Cell 75Ah,Consumer Goods,A,560,550,11,98.2,9,Kathryn Thomas
+03-03-2026,Prismatic Cell 100Ah,Consumer Goods,B,550,540,8,98.2,11,Jacob Jackson
+04-03-2026,Prismatic Cell 50Ah,Consumer Goods,A,570,560,9,98.2,10,Theresa White
+04-03-2026,Prismatic Cell 75Ah,Consumer Goods,B,540,530,10,97.9,13,Vincent Harris
+05-03-2026,Prismatic Cell 100Ah,Consumer Goods,A,560,550,7,98.2,12,Sarah Martin
+05-03-2026,Prismatic Cell 50Ah,Consumer Goods,B,550,540,11,98.2,9,Peter Martinez
+06-03-2026,Prismatic Cell 75Ah,Consumer Goods,A,570,560,8,98.2,11,Dorothy Garcia
+06-03-2026,Prismatic Cell 100Ah,Consumer Goods,B,540,530,10,97.9,13,Marcus Davis
+07-03-2026,Prismatic Cell 50Ah,Consumer Goods,A,560,550,9,98.2,10,Judith Miller
+07-03-2026,Prismatic Cell 75Ah,Consumer Goods,B,550,540,7,98.2,12,Bernard Wilson
+08-03-2026,Prismatic Cell 100Ah,Consumer Goods,A,570,560,11,98.2,9,Evelyn Moore
+08-03-2026,Prismatic Cell 50Ah,Consumer Goods,B,540,530,8,98.1,11,Phillip Clark
+09-03-2026,Prismatic Cell 75Ah,Consumer Goods,A,560,550,10,98.2,13,Nancy Lewis
+09-03-2026,Prismatic Cell 100Ah,Consumer Goods,B,550,540,9,98.2,10,Daniel Scott
+10-03-2026,Prismatic Cell 50Ah,Consumer Goods,A,570,560,7,98.2,12,Maria Green
+10-03-2026,Prismatic Cell 75Ah,Consumer Goods,B,540,530,11,97.9,9,James Adams

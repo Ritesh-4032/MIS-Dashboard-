@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Nashik,DCPS 500W,70,Dispatched,500W-001-070,27-02-2026,01-03-2026,Successful handover
+2,Nagpur,DCPS 750W,65,Pending,750W-071-135,28-02-2026,,In transit (ETA 04-03)
+3,Aurangabad,DCPS 1000W,55,Delivered,1K-136-190,25-02-2026,28-02-2026,Quality OK
+4,Dhanbad,DCPS 500W,75,Dispatched,500W-191-265,01-03-2026,05-03-2026,Customer received
+5,Patna,DCPS 750W,60,Pending,750W-266-325,28-02-2026,,Delayed by weather
+6,Lucknow,DCPS 1000W,70,Delivered,1K-326-395,20-02-2026,26-02-2026,Storage updated
+7,Allahabad,DCPS 500W,50,Overdue,500W-396-445,15-02-2026,,Contact supplier
+8,Varanasi,DCPS 750W,65,Dispatched,750W-446-510,02-03-2026,06-03-2026,Express delivered
+9,Meerut,DCPS 1000W,60,Pending,1K-511-570,02-03-2026,,Awaiting confirmation
+10,Bareilly,RJIL,115,Dispatched,500W-571-645,23-02-2026,28-02-2026,Final delivery

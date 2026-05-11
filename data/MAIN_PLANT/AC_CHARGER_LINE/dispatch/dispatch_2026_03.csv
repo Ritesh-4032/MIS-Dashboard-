@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Kanpur,AC Charger 50W,90,Dispatched,50W-001-090,27-02-2026,01-03-2026,Delivered Successfully
+2,Khurja,AC Charger 75W,80,Pending,75W-091-170,28-02-2026,,In Transit - Expected by 03-03-2026
+3,Agra,AC Charger 100W,60,Delivered,100W-171-230,25-02-2026,28-02-2026,Received with signature
+4,Mumbai,AC Charger 50W,100,Dispatched,50W-231-330,01-03-2026,05-03-2026,On the way to destination
+5,Delhi,AC Charger 75W,75,Pending,75W-331-405,28-02-2026,,Transit scheduled
+6,Bangalore,AC Charger 100W,80,Delivered,100W-406-485,20-02-2026,26-02-2026,Warehouse received
+7,Chennai,AC Charger 50W,85,Pending,50W-486-570,01-03-2026,,Expected delivery 05-03-2026
+8,Pune,AC Charger 75W,90,Dispatched,75W-571-660,02-03-2026,06-03-2026,Customer signed receipt
+9,Hyderabad,AC Charger 100W,70,Overdue,100W-661-730,15-02-2026,,Tracking in progress
+10,Kolkata,AC Charger 50W,95,Delivered,50W-731-825,22-02-2026,01-03-2026,Quality check passed

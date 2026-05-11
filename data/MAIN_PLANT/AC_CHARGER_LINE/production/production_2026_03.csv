@@ -1,0 +1,27 @@
+Date,Product,Category,Shift,Production_Plan,Production_Actual,Defects,Efficiency_Percent,Downtime_Minutes,Supervisor
+01-03-2026,AC Charger 50W,SPIN AIR 7.5KW,A,500,485,12,97,15,Kelsey Nguyen
+01-03-2026,AC Charger 75W,SPIN AIR 11KW,B,450,440,8,97.8,20,Nicholas Clark
+02-03-2026,AC Charger 100W,SPIN AIR 22KW,A,520,510,10,98.1,12,Sarah Johnson
+02-03-2026,AC Charger 50W,TATA,B,480,470,7,97.9,18,Michael Davis
+03-03-2026,AC Charger 75W,SPIN FREE M&M,A,550,540,14,98.2,10,Jennifer Wilson
+03-03-2026,AC Charger 100W,SPIN FREE EXICOM,B,490,475,11,96.9,22,Robert Brown
+04-03-2026,AC Charger 50W,Electronics,A,510,500,9,97.5,16,David Miller
+04-03-2026,AC Charger 75W,Electronics,B,470,460,6,97.9,14,Lisa Anderson
+05-03-2026,AC Charger 100W,Electronics,A,530,525,13,99.1,8,James Taylor
+05-03-2026,AC Charger 50W,Electronics,B,500,490,10,98,17,Patricia Martinez
+06-03-2026,AC Charger 75W,Electronics,A,480,470,8,97.9,11,Christopher Lee
+06-03-2026,AC Charger 100W,Electronics,B,540,535,12,99.1,9,Nancy White
+07-03-2026,AC Charger 50W,Electronics,A,490,485,7,98.9,10,Daniel Harris
+07-03-2026,AC Charger 75W,Electronics,B,510,505,11,99,13,Linda Robinson
+08-03-2026,AC Charger 100W,Electronics,A,520,515,9,98.9,12,George Clark
+08-03-2026,AC Charger 50W,Electronics,B,470,465,6,98.9,15,Barbara Phillips
+09-03-2026,AC Charger 75W,Electronics,A,530,525,13,99.1,8,Mark Lewis
+09-03-2026,AC Charger 100W,Electronics,B,500,495,10,99,14,Dorothy Jones
+10-03-2026,AC Charger 50W,Electronics,A,510,505,8,99,11,Paul Walker
+10-03-2026,AC Charger 75W,Electronics,B,480,475,7,98.9,13,Carol Young
+11-03-2026,AC Charger 100W,Electronics,A,540,535,12,99.1,9,Thomas Allen
+11-03-2026,AC Charger 50W,Electronics,B,490,485,9,98.9,10,Betty King
+12-03-2026,AC Charger 75W,Electronics,A,520,515,11,99,12,Kenneth Wright
+12-03-2026,AC Charger 100W,Electronics,B,500,495,8,99,14,Helen Lopez
+13-03-2026,AC Charger 50W,Electronics,A,510,505,10,99,11,Brian Hall
+13-03-2026,AC Charger 75W,Electronics,B,530,526,13,99.2,8,Sandra Scott

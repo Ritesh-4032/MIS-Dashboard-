@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Belgaum,THC Heater 500W,95,Dispatched,500W-001-095,27-02-2026,02-03-2026,Delivered OK
+2,Salem,THC Heater 750W,90,Pending,750W-096-185,28-02-2026,,In transit to branch
+3,Madurai,THC Heater 1000W,85,Delivered,1K-186-270,25-02-2026,28-02-2026,QC passed
+4,Kochi,THC Heater 500W,100,Dispatched,500W-271-370,01-03-2026,05-03-2026,Customer signed
+5,Thiruvananthapuram,THC Heater 750W,80,Pending,750W-371-450,28-02-2026,,On the way
+6,Ernakulam,THC Heater 1000W,90,Delivered,1K-451-540,21-02-2026,26-02-2026,Storage updated
+7,Thrissur,THC Heater 500W,85,Pending,500W-541-625,02-03-2026,,Warehouse pending
+8,Rajahmundry,THC Heater 750W,95,Dispatched,750W-626-720,03-03-2026,07-03-2026,On schedule
+9,Vijayawada,THC Heater 1000W,80,Overdue,1K-721-800,17-02-2026,,Supplier support req
+10,Hyderabad,THC Heater 500W,90,Delivered,500W-801-890,24-02-2026,01-03-2026,All checks clear

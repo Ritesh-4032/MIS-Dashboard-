@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Thane,Cylindrical Cell 18650,130,Dispatched,18650-001-130,27-02-2026,01-03-2026,Delivered
+2,Navi Mumbai,Cylindrical Cell 21700,120,Pending,21700-131-250,28-02-2026,,In transit
+3,Kalyan,Cylindrical Cell 26650,115,Delivered,26650-251-365,25-02-2026,28-02-2026,Quality OK
+4,Dombivali,Cylindrical Cell 32650,125,Dispatched,32650-366-490,01-03-2026,05-03-2026,Received
+5,Vapi,Cylindrical Cell 18650,110,Pending,18650-491-600,28-02-2026,,Expected 06-03
+6,Silvassa,Cylindrical Cell 21700,120,Delivered,21700-601-720,21-02-2026,26-02-2026,Logged
+7,Daman,Cylindrical Cell 26650,115,Pending,26650-721-835,02-03-2026,,Warehouse
+8,Diu,Cylindrical Cell 32650,130,Dispatched,32650-836-965,03-03-2026,07-03-2026,On time
+9,Porbandar,Cylindrical Cell 18650,120,Overdue,18650-966-1085,17-02-2026,,Support needed
+10,Jamnagar,Cylindrical Cell 21700,125,Delivered,21700-1086-1210,24-02-2026,01-03-2026,Clear

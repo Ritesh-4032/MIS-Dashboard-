@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Ludhiana,DC Charger 30W,85,Dispatched,30W-001-085,27-02-2026,02-03-2026,Successfully delivered
+2,Amritsar,DC Charger 60W,80,Pending,60W-086-165,28-02-2026,,In transit to warehouse
+3,Chandigarh,DC Charger 100W,75,Delivered,100W-166-240,24-02-2026,27-02-2026,Quality verified
+4,Surat,DC Charger 30W,90,Dispatched,30W-241-330,01-03-2026,04-03-2026,Customer acceptance
+5,Vadodara,DC Charger 60W,70,Pending,60W-331-400,01-03-2026,,Expected by 08-03-2026
+6,Jaipur,DC Charger 100W,80,Delivered,100W-401-480,21-02-2026,25-02-2026,Warehouse release
+7,Guwahati,DC Charger 30W,60,Pending,30W-481-540,02-03-2026,,Regional hub pending
+8,Visakhapatnam,DC Charger 60W,85,Dispatched,60W-541-625,03-03-2026,07-03-2026,Port clearance done
+9,Coimbatore,DC Charger 100W,75,Overdue,100W-626-700,18-02-2026,,Investigation underway
+10,Indore,DC Charger 30W,80,Delivered,30W-701-780,23-02-2026,28-02-2026,Customer signed

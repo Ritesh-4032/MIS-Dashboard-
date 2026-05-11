@@ -1,0 +1,21 @@
+Date,Product,Category,Shift,Production_Plan,Production_Actual,Defects,Efficiency_Percent,Downtime_Minutes,Supervisor
+01-03-2026,Module 24V 50Ah,Consumer Goods,A,480,470,7,97.9,12,Michael Hall
+01-03-2026,Module 24V 75Ah,Consumer Goods,B,450,440,9,97.8,14,Donna Wilson
+02-03-2026,Module 48V 50Ah,Consumer Goods,A,490,480,8,97.9,11,Paul Jones
+02-03-2026,Module 48V 75Ah,Consumer Goods,B,470,460,10,97.9,13,Susan Garcia
+03-03-2026,Module 96V 50Ah,Consumer Goods,A,510,500,6,97.9,10,Jessica Lewis
+03-03-2026,Module 96V 75Ah,Consumer Goods,B,480,470,11,97.9,14,William Davis
+04-03-2026,Module 24V 50Ah,Consumer Goods,A,490,480,8,97.9,11,Dorothy Martinez
+04-03-2026,Module 24V 75Ah,Consumer Goods,B,470,460,7,97.9,13,Ronald Rodriguez
+05-03-2026,Module 48V 50Ah,Consumer Goods,A,510,500,10,97.9,10,Brenda Clark
+05-03-2026,Module 48V 75Ah,Consumer Goods,B,480,470,9,97.9,12,Thomas Lewis
+06-03-2026,Module 96V 50Ah,Consumer Goods,A,490,480,7,97.9,13,Dorothy Robinson
+06-03-2026,Module 96V 75Ah,Consumer Goods,B,470,460,8,97.9,11,John Walker
+07-03-2026,Module 24V 50Ah,Consumer Goods,A,510,500,9,97.9,14,Angela Young
+07-03-2026,Module 24V 75Ah,Consumer Goods,B,480,470,10,97.9,10,Mark King
+08-03-2026,Module 48V 50Ah,Consumer Goods,A,490,480,6,97.9,12,Carolyn Wright
+08-03-2026,Module 48V 75Ah,Consumer Goods,B,470,460,11,97.9,13,Joseph Lopez
+09-03-2026,Module 96V 50Ah,Consumer Goods,A,510,500,8,97.9,11,Joyce Scott
+09-03-2026,Module 96V 75Ah,Consumer Goods,B,480,470,7,97.9,12,Lawrence Green
+10-03-2026,Module 24V 50Ah,Consumer Goods,A,490,480,9,97.9,10,Janice Adams
+10-03-2026,Module 24V 75Ah,Consumer Goods,B,470,460,10,97.9,14,Justin Nelson

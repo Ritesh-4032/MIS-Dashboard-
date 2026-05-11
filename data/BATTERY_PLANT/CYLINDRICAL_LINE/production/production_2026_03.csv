@@ -1,0 +1,21 @@
+Date,Product,Category,Shift,Production_Plan,Production_Actual,Defects,Efficiency_Percent,Downtime_Minutes,Supervisor
+01-03-2026,Cylindrical Cell 18650,Consumer Goods,A,700,690,10,98.6,8,Michael Young
+01-03-2026,Cylindrical Cell 21700,Consumer Goods,B,680,670,12,98.5,10,Nancy King
+02-03-2026,Cylindrical Cell 26650,Consumer Goods,A,720,710,11,98.6,7,Robert Wright
+02-03-2026,Cylindrical Cell 32650,Consumer Goods,B,700,690,9,98.6,9,Kathleen Lopez
+03-03-2026,Cylindrical Cell 18650,Consumer Goods,A,710,700,13,98.6,8,Margaret Scott
+03-03-2026,Cylindrical Cell 21700,Consumer Goods,B,690,680,10,98.5,11,Jerry Green
+04-03-2026,Cylindrical Cell 26650,Consumer Goods,A,730,720,11,98.6,7,Donna Adams
+04-03-2026,Cylindrical Cell 32650,Consumer Goods,B,710,700,12,98.6,9,Steven Nelson
+05-03-2026,Cylindrical Cell 18650,Consumer Goods,A,720,710,10,98.6,8,Brenda Baker
+05-03-2026,Cylindrical Cell 21700,Consumer Goods,B,700,690,9,98.6,10,Kevin Hall
+06-03-2026,Cylindrical Cell 26650,Consumer Goods,A,710,700,13,98.6,7,Carol Jones
+06-03-2026,Cylindrical Cell 32650,Consumer Goods,B,690,680,11,98.5,9,Brian Miller
+07-03-2026,Cylindrical Cell 18650,Consumer Goods,A,730,720,10,98.6,8,Sandra Williams
+07-03-2026,Cylindrical Cell 21700,Consumer Goods,B,710,700,12,98.6,11,Edward Davis
+08-03-2026,Cylindrical Cell 26650,Consumer Goods,A,720,710,9,98.6,7,Linda Garcia
+08-03-2026,Cylindrical Cell 32650,Consumer Goods,B,700,690,13,98.6,9,Timothy Martinez
+09-03-2026,Cylindrical Cell 18650,Consumer Goods,A,710,700,11,98.6,10,Jessica Rodriguez
+09-03-2026,Cylindrical Cell 21700,Consumer Goods,B,690,680,10,98.5,8,Dennis Clark
+10-03-2026,Cylindrical Cell 26650,Consumer Goods,A,730,720,12,98.6,7,Melissa Lewis
+10-03-2026,Cylindrical Cell 32650,Consumer Goods,B,710,700,9,98.6,9,Jason Scott

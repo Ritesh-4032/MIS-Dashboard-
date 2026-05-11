@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Ahmedabad,Module 24V 50Ah,85,Dispatched,M24-50-001-085,27-02-2026,02-03-2026,On delivery
+2,Surat,Module 24V 75Ah,80,Pending,M24-75-086-165,28-02-2026,,Shipping
+3,Vadodara,Module 48V 50Ah,75,Delivered,M48-50-166-240,25-02-2026,28-02-2026,Ok
+4,Rajkot,Module 48V 75Ah,90,Dispatched,M48-75-241-330,01-03-2026,05-03-2026,Received
+5,Indore,Module 96V 50Ah,70,Pending,M96-50-331-400,28-02-2026,,Route
+6,Bhopal,Module 96V 75Ah,80,Delivered,M96-75-401-480,21-02-2026,26-02-2026,Warehouse
+7,Nagpur,Module 24V 50Ah,85,Pending,M24-50-481-565,02-03-2026,,Customs
+8,Nashik,Module 24V 75Ah,75,Dispatched,M24-75-566-640,03-03-2026,07-03-2026,Express
+9,Aurangabad,Module 48V 50Ah,70,Overdue,M48-50-641-710,17-02-2026,,Follow up
+10,Dhanbad,Module 48V 75Ah,80,Delivered,M48-75-711-790,24-02-2026,01-03-2026,Final

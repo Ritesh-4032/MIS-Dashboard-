@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing MIS Digital Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0066cc 0%, #00264d 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border-bottom: 4px solid #00ccff;
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .info-item {
+            text-align: right;
+        }
+
+        .info-label {
+            font-size: 11px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .share-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .share-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* SELECTORS */
+        .selectors {
+            background: white;
+            padding: 20px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            align-items: center;
+        }
+
+        .selector-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .selector-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #0066cc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .selector-group select {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .selector-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 4px rgba(0, 102, 204, 0.3);
+        }
+
+        .selector-group input[type="month"] {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s;
+        }
+
+        .selector-group input[type="month"]:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 4px rgba(0, 102, 204, 0.3);
+        }
+
+        /* TABS */
+        .tabs {
+            background: white;
+            display: flex;
+            gap: 4px;
+            padding: 0 20px;
+            border-bottom: 1px solid #ddd;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: #f5f5f5;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            display: flex;
+            background: white;
+            min-height: calc(100vh - 300px);
+        }
+
+        .main-area {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #0066cc 0%, #004999 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .kpi-value {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        /* CHARTS */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        .chart-box canvas {
+            max-height: 300px;
+        }
+
+        /* DISPATCH TABLE */
+        .dispatch-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .dispatch-table-wrapper {
+            max-height: 600px;
+            overflow: auto;
+            border: 1px solid #eee;
+        }
+
+        .dispatch-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .dispatch-table thead {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #0066cc 0%, #00264d 100%);
+            color: white;
+            z-index: 10;
+        }
+
+        .dispatch-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #00ccff;
+            white-space: nowrap;
+        }
+
+        .dispatch-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            word-wrap: break-word;
+        }
+
+        .dispatch-table tbody tr:hover {
+            background: #f0f8ff;
+        }
+
+        .dispatch-table tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .status-dispatched {
+            background: #e3f2fd;
+            color: #0066cc;
+            border-color: #0066cc;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #ff9800;
+            border-color: #ff9800;
+        }
+
+        .status-delivered {
+            background: #e8f5e9;
+            color: #4caf50;
+            border-color: #4caf50;
+        }
+
+        .status-overdue {
+            background: #ffebee;
+            color: #f44336;
+            border-color: #f44336;
+        }
+
+        /* WATERMARK */
+        .watermark {
+            background: #f0f0f0;
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #ddd;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CHART SELECTOR MODAL */
+        .chart-options-modal {
+            display: none;
+            position: fixed;
+            top: 150px;
+            right: 20px;
+            background: white;
+            border: 2px solid #0066cc;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            max-width: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .chart-options-modal.show {
+            display: block;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #0066cc 0%, #00264d 100%);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid #00ccff;
+        }
+
+        .modal-content {
+            padding: 15px;
+        }
+
+        .chart-option {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .chart-option input[type="checkbox"] {
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+        }
+
+        .chart-option label {
+            cursor: pointer;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dispatch-table-wrapper {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-wrap: wrap;
+            }
+
+            .header h1 {
+                font-size: 20px;
+                order: 3;
+                width: 100%;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .selectors {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dispatch-table-wrapper {
+                max-height: 300px;
+            }
+
+            .chart-options-modal {
+                right: 10px;
+                max-width: calc(100% - 20px);
+            }
+        }
+
+        /* HIDE TOGGLE */
+        .hidden-element {
+            display: none !important;
+        }
+
+        /* ERROR MESSAGE */
+        .error-message {
+            background: #ffebee;
+            border: 1px solid #f44336;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+    </style>
+    <!-- Local Libraries (No CDN) -->
+    <script src="libs/chart.min.js"></script>
+    <script src="libs/chartjs-plugin-datalabels.min.js"></script>
+    <script src="libs/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-logo">
+                <img src="assets/logo.svg" alt="MIS Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="header-center">
+                <h1>Manufacturing MIS Digital Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="header-info">
+                    <div class="info-item">
+                        <div class="info-label">Current Date & Time</div>
+                        <div class="info-value" id="dateTime">--:-- --</div>
+                    </div>
+                    <div class="selector-group">
+                        <div class="info-label">📊 Charts</div>
+                        <button class="share-btn" onclick="toggleChartSelector()" title="Select charts to display">Show/Hide ▼</button>
+                    </div>
+                </div>
+                <button class="share-btn" onclick="shareDashboard()" title="Share dashboard as image">📤 Share</button>
+            </div>
+        </div>
+
+        <!-- SELECTORS -->
+        <div class="selectors">
+            <div class="selector-group">
+                <label class="selector-label">🏭 Plant</label>
+                <select id="plantSelect" onchange="updateLineSelector(); onFilterChange()">
+                    <option value="">-- Select Plant --</option>
+                </select>
+            </div>
+
+            <div class="selector-group">
+                <label class="selector-label">📍 Production Line</label>
+                <select id="lineSelect" onchange="onFilterChange()">
+                    <option value="">-- Select Line --</option>
+                </select>
+            </div>
+
+            <div class="selector-group">
+                <label class="selector-label">📅 Month & Year</label>
+                <input type="month" id="monthInput" onchange="onFilterChange()">
+            </div>
+
+            <div class="selector-group">
+                <label class="selector-label">🏷️ Category</label>
+                <select id="categorySelect" onchange="onCategoryProductChange()">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+
+            <div class="selector-group">
+                <label class="selector-label">📦 Product</label>
+                <select id="productSelect" onchange="onCategoryProductChange()">
+                    <option value="all">All Products</option>
+                </select>
+            </div>
+
+            <div id="errorMsg" style="flex: 1; color: red; font-size: 12px;"></div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('overview')">📊 Overview</button>
+            <button class="tab-btn" onclick="switchTab('production')">🏭 Production</button>
+            <button class="tab-btn" onclick="switchTab('quality')">✓ Quality</button>
+            <button class="tab-btn" onclick="switchTab('efficiency')">⚡ Efficiency</button>
+            <button class="tab-btn" onclick="switchTab('dispatched')">📦 Dispatched Items</button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+            <div class="main-area">
+                <!-- OVERVIEW TAB -->
+                <div id="overview" class="tab-content">
+                    <div class="kpi-grid" id="kpiGrid"></div>
+                    <div class="charts-grid" id="overviewCharts"></div>
+                </div>
+
+                <!-- PRODUCTION TAB -->
+                <div id="production" class="tab-content" style="display:none;">
+                    <div class="charts-grid" id="productionCharts"></div>
+                </div>
+
+                <!-- QUALITY TAB -->
+                <div id="quality" class="tab-content" style="display:none;">
+                    <div class="charts-grid" id="qualityCharts"></div>
+                </div>
+
+                <!-- EFFICIENCY TAB -->
+                <div id="efficiency" class="tab-content" style="display:none;">
+                    <div class="charts-grid" id="efficiencyCharts"></div>
+                </div>
+
+                <!-- DISPATCHED ITEMS TAB -->
+                <div id="dispatched" class="tab-content" style="display:none;">
+                    <div class="dispatch-container">
+                        <div class="dispatch-table-wrapper">
+                            <table class="dispatch-table" id="dispatchTable">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Location</th>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Status</th>
+                                        <th>Serial Numbers</th>
+                                        <th>Dispatched</th>
+                                        <th>Delivered</th>
+                                        <th>Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dispatchTableBody">
+                                    <tr>
+                                        <td colspan="9" style="text-align: center; color: #999; padding: 40px;">Loading dispatch data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div style="padding: 20px; text-align: right; background: white; border-top: 1px solid #eee;">
+                        <span style="font-weight: 600;">Total Quantity: </span>
+                        <span id="dispatchTotal" style="font-size: 18px; color: #0066cc; font-weight: 700;">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WATERMARK -->
+    <div class="watermark">
+        <strong>MIS Digital Dashboard | Developed by Ritesh Godara | Transforming Ideas into Digital Reality</strong><br>
+        <small id="lastUpdate" style="display: block; font-size: 10px; opacity: 0.7;">Last Updated: --</small>
+    </div>
+
+    <!-- CHART SELECTION MODAL -->
+    <div class="chart-options-modal" id="chartOptionsModal">
+        <div class="modal-header">📊 Available Charts & KPIs</div>
+        <div class="modal-content">
+            <strong style="color: #0066cc; font-size: 12px;">KPI CARDS</strong>
+            <hr style="margin: 8px 0; border: none; border-top: 1px solid #eee;">
+            <div class="chart-option">
+                <input type="checkbox" id="chart-kpiQuantity" checked onchange="updateChartSelection()">
+                <label for="chart-kpiQuantity">📦 Quantity Produced</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-kpiDefects" checked onchange="updateChartSelection()">
+                <label for="chart-kpiDefects">⚠️ Defects</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-kpiPlan" checked onchange="updateChartSelection()">
+                <label for="chart-kpiPlan">📋 Production Plan</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-kpiEfficiency" checked onchange="updateChartSelection()">
+                <label for="chart-kpiEfficiency">⚡ Avg Efficiency</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-kpiRevenue" checked onchange="updateChartSelection()">
+                <label for="chart-kpiRevenue">💰 Sales Revenue</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-kpiDowntime" checked onchange="updateChartSelection()">
+                <label for="chart-kpiDowntime">⏱️ Avg Downtime</label>
+            </div>
+            <strong style="color: #0066cc; font-size: 12px; margin-top: 15px; display: block;">OVERVIEW CHARTS</strong>
+            <hr style="margin: 8px 0; border: none; border-top: 1px solid #eee;">
+            <div class="chart-option">
+                <input type="checkbox" id="chart-planVsActual" checked onchange="updateChartSelection()">
+                <label for="chart-planVsActual">📊 Plan vs Actual</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-productTrend" checked onchange="updateChartSelection()">
+                <label for="chart-productTrend">📈 Production Trend</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-defectTrend" checked onchange="updateChartSelection()">
+                <label for="chart-defectTrend">⚠️ Defect Trend</label>
+            </div>
+            <div class="chart-option">
+                <input type="checkbox" id="chart-efficiencyTrend" checked onchange="updateChartSelection()">
+                <label for="chart-efficiencyTrend">⚡ Efficiency Trend</label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA STRUCTURE & CONFIGURATION
+        // ============================================
+        const PLANTS = {
+            'MAIN_PLANT': {
+                name: 'Main Plant',
+                lines: ['AC_CHARGER_LINE', 'DC_CHARGER_LINE', 'DCPS_LINE', 'MODULE_LINE', 'SMT_LINE', 'THC_LINE']
+            },
+            'BATTERY_PLANT': {
+                name: 'Battery Plant',
+                lines: ['PRISMATIC_CELL_TO_MODULE_LINE', 'PRISMATIC_MODULE_TO_PACK_LINE', 'CYLINDRICAL_LINE']
+            }
+        };
+
+        const LINE_NAMES = {
+            'AC_CHARGER_LINE': 'AC Charger Line',
+            'DC_CHARGER_LINE': 'DC Charger Line',
+            'DCPS_LINE': 'DCPS Line',
+            'MODULE_LINE': 'Module Line',
+            'SMT_LINE': 'SMT Line',
+            'THC_LINE': 'THC Line',
+            'PRISMATIC_CELL_TO_MODULE_LINE': 'Prismatic Cell to Module',
+            'PRISMATIC_MODULE_TO_PACK_LINE': 'Prismatic Module to Pack',
+            'CYLINDRICAL_LINE': 'Cylindrical Line'
+        };
+
+        // State
+        let globalState = {
+            plant: '',
+            line: '',
+            year: 2026,
+            month: 3,
+            category: 'all',
+            product: 'all',
+            data: [],
+            rawCSV: '',
+            dispatchData: [],
+            allCharts: {}
+        };
+
+        let chartVisibility = {
+            'chart-kpiQuantity': true,
+            'chart-kpiDefects': true,
+            'chart-kpiPlan': true,
+            'chart-kpiEfficiency': true,
+            'chart-kpiRevenue': true,
+            'chart-kpiDowntime': true,
+            'chart-planVsActual': true,
+            'chart-productTrend': true,
+            'chart-defectTrend': true,
+            'chart-efficiencyTrend': true
+        };
+
+        // Colors
+        const colors = {
+            blue: '#0066cc',
+            cyan: '#00ccff',
+            green: '#4caf50',
+            red: '#f44336',
+            orange: '#ff9800',
+            purple: '#9c27b0'
+        };
+
+        // Watermark Protection
+        const WATERMARK_TEXT = 'MIS Digital Dashboard | Developed by Ritesh Godara | Transforming Ideas into Digital Reality';
+        
+        function protectWatermark() {
+            const watermark = document.querySelector('.watermark');
+            if (watermark) {
+                const observer = new MutationObserver(() => {
+                    const hasContent = watermark.querySelector('strong') && watermark.textContent.includes(WATERMARK_TEXT);
+                    if (!hasContent) {
+                        watermark.innerHTML = `<strong>${WATERMARK_TEXT}</strong><br><small id="lastUpdate" style="display: block; font-size: 10px; opacity: 0.7;">Last Updated: --</small>`;
+                    }
+                });
+                observer.observe(watermark, { childList: true, subtree: true, characterData: true });
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Dashboard initializing...');
+            
+            try {
+                // Set current month in date input
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const monthInput = document.getElementById('monthInput');
+                if (monthInput) {
+                    monthInput.value = `${year}-${month}`;
+                    console.log('✅ Month input set to:', monthInput.value);
+                }
+                
+                // Initialize plant selector
+                initializePlantSelector();
+                
+                // Setup event listeners for filter changes
+                const plantSelect = document.getElementById('plantSelect');
+                if (plantSelect) {
+                    plantSelect.addEventListener('change', () => {
+                        console.log('Plant changed to:', plantSelect.value);
+                        updateLineSelector();
+                        onFilterChange();
+                    });
+                }
+                
+                const lineSelect = document.getElementById('lineSelect');
+                if (lineSelect) {
+                    lineSelect.addEventListener('change', () => {
+                        console.log('Line changed to:', lineSelect.value);
+                        onFilterChange();
+                    });
+                }
+                
+                if (monthInput) {
+                    monthInput.addEventListener('change', () => {
+                        console.log('Month changed to:', monthInput.value);
+                        onFilterChange();
+                    });
+                }
+                
+                const categorySelect = document.getElementById('categorySelect');
+                if (categorySelect) {
+                    categorySelect.addEventListener('change', onCategoryProductChange);
+                }
+                
+                const productSelect = document.getElementById('productSelect');
+                if (productSelect) {
+                    productSelect.addEventListener('change', onCategoryProductChange);
+                }
+                
+                updateDateTime();
+                updateWatermarkTime();
+                protectWatermark();
+                
+                // Auto-refresh every 50 seconds
+                setInterval(() => {
+                    console.log('🔄 Auto-refreshing data...');
+                    if (globalState.plant && globalState.line) {
+                        onFilterChange();
+                    }
+                }, 50000);
+
+                // Update time every second
+                setInterval(updateDateTime, 1000);
+                setInterval(updateWatermarkTime, 1000);
+                
+                console.log('✅ Dashboard initialization complete');
+            } catch (err) {
+                console.error('❌ Initialization error:', err);
+            }
+        });
+
+        // ============================================
+        // PLANT & LINE SELECTORS
+        // ============================================
+        function initializePlantSelector() {
+            try {
+                const plantSelect = document.getElementById('plantSelect');
+                if (!plantSelect) {
+                    console.error('❌ Plant select element not found');
+                    return;
+                }
+                
+                console.log('📍 Initializing plant selector...');
+                console.log('Available plants:', Object.keys(PLANTS));
+                
+                plantSelect.innerHTML = '<option value="">-- Select Plant --</option>';
+                
+                Object.keys(PLANTS).forEach(plantKey => {
+                    const option = document.createElement('option');
+                    option.value = plantKey;
+                    option.text = PLANTS[plantKey].name;
+                    plantSelect.appendChild(option);
+                    console.log('✅ Added plant option:', plantKey, '->', PLANTS[plantKey].name);
+                });
+                
+                console.log('✅ Plant selector initialized with', Object.keys(PLANTS).length, 'plants');
+            } catch (err) {
+                console.error('❌ Error initializing plant selector:', err);
+            }
+        }
+
+        function updateLineSelector() {
+            try {
+                const plantKey = document.getElementById('plantSelect').value;
+                const lineSelect = document.getElementById('lineSelect');
+                
+                if (!lineSelect) {
+                    console.error('❌ Line select element not found');
+                    return;
+                }
+                
+                lineSelect.innerHTML = '<option value="">-- Select Line --</option>';
+                
+                if (!plantKey || !PLANTS[plantKey]) {
+                    console.warn('⚠️ No valid plant selected');
+                    return;
+                }
+                
+                const lines = PLANTS[plantKey].lines;
+                console.log(`📍 Updating line selector for ${plantKey} with ${lines.length} lines`);
+                
+                lines.forEach(lineKey => {
+                    const option = document.createElement('option');
+                    option.value = lineKey;
+                    option.text = LINE_NAMES[lineKey] || lineKey;
+                    lineSelect.appendChild(option);
+                    console.log('✅ Added line option:', lineKey);
+                });
+                
+                console.log('✅ Line selector updated with', lines.length, 'lines');
+            } catch (err) {
+                console.error('❌ Error updating line selector:', err);
+            }
+        }
+
+        function onFilterChange() {
+            try {
+                const plantKey = document.getElementById('plantSelect').value;
+                const lineKey = document.getElementById('lineSelect').value;
+                const monthInput = document.getElementById('monthInput').value;
+                
+                console.log('🔄 Filter changed:', { plant: plantKey, line: lineKey, month: monthInput });
+                
+                // Reset category and product when plant/line changes
+                const categorySelect = document.getElementById('categorySelect');
+                const productSelect = document.getElementById('productSelect');
+                if (categorySelect) categorySelect.value = 'all';
+                if (productSelect) productSelect.value = 'all';
+                
+                if (!plantKey || !lineKey || !monthInput) {
+                    console.warn('⚠️ Incomplete filter selection - resetting dashboard');
+                    resetDashboard();
+                    return;
+                }
+                
+                // Parse month input (format: YYYY-MM)
+                const [year, month] = monthInput.split('-');
+                globalState.plant = plantKey;
+                globalState.line = lineKey;
+                globalState.year = parseInt(year);
+                globalState.month = parseInt(month);
+                globalState.category = 'all';
+                globalState.product = 'all';
+                
+                const plantName = PLANTS[plantKey]?.name || plantKey;
+                const lineName = LINE_NAMES[lineKey] || lineKey;
+                console.log(`📍 Loading data for ${plantName} > ${lineName} > ${year}-${month}`);
+                
+                loadData();
+            } catch (err) {
+                console.error('❌ Error in onFilterChange:', err);
+            }
+        }
+
+        function resetDashboard() {
+            globalState.data = [];
+            globalState.dispatchData = [];
+            resetKPIs();
+            clearCharts();
+            populateDispatchTable([]);
+            
+            document.getElementById('categorySelect').innerHTML = '<option value="all">All Categories</option>';
+            document.getElementById('productSelect').innerHTML = '<option value="all">All Products</option>';
+            document.getElementById('errorMsg').innerHTML = '';
+        }
+
+        // ============================================
+        // DATA LOADING
+        // ============================================
+        function loadData() {
+            const errorBox = document.getElementById('errorMsg');
+            if (!errorBox) {
+                console.error('❌ Error message element not found');
+                return;
+            }
+            
+            errorBox.innerHTML = '';
+            
+            const prodPath = `data/${globalState.plant}/${globalState.line}/production/production_${globalState.year}_${String(globalState.month).padStart(2, '0')}.csv`;
+            const dispatchPath = `data/${globalState.plant}/${globalState.line}/dispatch/dispatch_${globalState.year}_${String(globalState.month).padStart(2, '0')}.csv`;
+            
+            console.log('📥 Fetching production data from:', prodPath);
+            console.log('📥 Fetching dispatch data from:', dispatchPath);
+            
+            // Fetch production data
+            fetch(prodPath + `?t=${Date.now()}`)
+                .then(res => {
+                    console.log('📡 Production response status:', res.status, res.statusText);
+                    if (!res.ok) throw new Error(`HTTP Error: ${res.status} ${res.statusText}`);
+                    return res.text();
+                })
+                .then(csv => {
+                    if (!csv || csv.trim().length === 0) throw new Error('CSV is empty');
+                    
+                    console.log('✅ Production CSV loaded, size:', csv.length, 'bytes');
+                    
+                    // Store raw CSV for refiltering
+                    globalState.rawCSV = csv;
+                    
+                    // Parse with current filters
+                    globalState.data = parseCSV(csv);
+                    console.log(`✅ Parsed ${globalState.data.length} production records`);
+                    
+                    // Update selectors and dashboard
+                    updateCategorySelector();
+                    updateProductSelector();
+                    updateKPIs();
+                    updateAllCharts();
+                    updateWatermarkTime();
+                })
+                .catch(err => {
+                    console.error('❌ Production data error:', err.message);
+                    errorBox.innerHTML = `❌ ${err.message}`;
+                    resetKPIs();
+                    clearCharts();
+                    globalState.data = [];
+                    globalState.rawCSV = '';
+                    updateCategorySelector();
+                    updateProductSelector();
+                });
+            
+            // Fetch dispatch data
+            fetch(dispatchPath + `?t=${Date.now()}`)
+                .then(res => {
+                    console.log('📡 Dispatch response status:', res.status);
+                    if (!res.ok) {
+                        console.warn('⚠️ Dispatch file not found');
+                        return null;
+                    }
+                    return res.text();
+                })
+                .then(data => {
+                    if (data && data.trim().length > 0) {
+                        globalState.dispatchData = parseCSV(data);
+                        console.log(`✅ Loaded ${globalState.dispatchData.length} dispatch records`);
+                    } else {
+                        globalState.dispatchData = [];
+                        console.warn('⚠️ Dispatch data is empty');
+                    }
+                    populateDispatchTable(getFilteredDispatchData());
+                    updateDispatchTotal();
+                })
+                .catch(err => {
+                    console.warn('⚠️ Dispatch error:', err.message);
+                    globalState.dispatchData = [];
+                    populateDispatchTable([]);
+                });
+        }
+
+        function parseCSV(csv, skipFilter = false) {
+            const lines = csv.trim().split('\n');
+            if (lines.length < 2) return [];
+
+            const headers = lines[0].split(',').map(h => h.trim());
+            const data = [];
+
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+                
+                const cols = lines[i].split(',');
+                const row = {};
+                
+                headers.forEach((header, idx) => {
+                    row[header] = cols[idx] ? cols[idx].trim() : '';
+                });
+                
+                // Apply filters (unless skipFilter is true)
+                if (!skipFilter) {
+                    if (globalState.category !== 'all' && row.Category !== globalState.category) continue;
+                    if (globalState.product !== 'all' && row.Product !== globalState.product) continue;
+                }
+                
+                data.push(row);
+            }
+            
+            return data;
+        }
+
+        // ============================================
+        // DYNAMIC SELECTORS FROM CSV
+        // ============================================
+        function updateCategorySelector() {
+            // Extract unique categories from data
+            const categories = [...new Set(globalState.data
+                .map(row => row.Category?.trim())
+                .filter(c => c && c.length > 0)
+            )].sort();
+            
+            const select = document.getElementById('categorySelect');
+            const currentValue = select.value;
+            
+            select.innerHTML = '<option value="all">All Categories</option>';
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.text = cat;
+                select.appendChild(option);
+            });
+            
+            // Only restore value if it's still available
+            if (categories.includes(currentValue)) {
+                select.value = currentValue;
+            } else {
+                select.value = 'all';
+            }
+            
+            console.log('✅ Categories updated:', categories);
+        }
+
+        function updateProductSelector() {
+            // Extract unique products from data
+            const products = [...new Set(globalState.data
+                .map(row => row.Product?.trim())
+                .filter(p => p && p.length > 0)
+            )].sort();
+            
+            const select = document.getElementById('productSelect');
+            const currentValue = select.value;
+            
+            select.innerHTML = '<option value="all">All Products</option>';
+            products.forEach(prod => {
+                const option = document.createElement('option');
+                option.value = prod;
+                option.text = prod;
+                select.appendChild(option);
+            });
+            
+            // Only restore value if it's still available
+            if (products.includes(currentValue)) {
+                select.value = currentValue;
+            } else {
+                select.value = 'all';
+            }
+            
+            console.log('✅ Products updated:', products);
+        }
+
+        function onCategoryProductChange() {
+            globalState.category = document.getElementById('categorySelect').value;
+            globalState.product = document.getElementById('productSelect').value;
+            
+            // Re-parse CSV with new filters
+            if (globalState.rawCSV) {
+                globalState.data = parseCSV(globalState.rawCSV);
+            }
+            
+            updateProductSelector();
+            updateKPIs();
+            updateAllCharts();
+            populateDispatchTable(getFilteredDispatchData());
+            updateDispatchTotal();
+        }
+
+        // ============================================
+        // KPI UPDATES
+        // ============================================
+        function resetKPIs() {
+            const kpiGrid = document.getElementById('kpiGrid');
+            kpiGrid.innerHTML = `
+                <div class="kpi-card">
+                    <div class="kpi-label">📦 Quantity Produced</div>
+                    <div class="kpi-value">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">⚠️ Defects</div>
+                    <div class="kpi-value">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">📋 Production Plan</div>
+                    <div class="kpi-value">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">⚡ Avg Efficiency</div>
+                    <div class="kpi-value">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">💰 Sales Revenue</div>
+                    <div class="kpi-value">--</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">⏱️ Avg Downtime</div>
+                    <div class="kpi-value">--</div>
+                </div>
+            `;
+        }
+
+        function updateKPIs() {
+            if (!globalState.data || globalState.data.length === 0) {
+                resetKPIs();
+                return;
+            }
+
+            const sumQuantity = globalState.data.reduce((sum, row) => sum + (parseFloat(row.Production_Actual) || 0), 0);
+            const sumDefects = globalState.data.reduce((sum, row) => sum + (parseFloat(row.Defects) || 0), 0);
+            const sumPlan = globalState.data.reduce((sum, row) => sum + (parseFloat(row.Production_Plan) || 0), 0);
+            
+            // Calculate efficiency from Plan and Actual: (Actual/Plan) * 100
+            let totalActual = 0;
+            let totalPlan = 0;
+            globalState.data.forEach(row => {
+                totalActual += parseFloat(row.Production_Actual) || 0;
+                totalPlan += parseFloat(row.Production_Plan) || 0;
+            });
+            const calcEfficiency = totalPlan > 0 ? ((totalActual / totalPlan) * 100) : 0;
+            
+            const sumDowntime = globalState.data.reduce((sum, row) => sum + (parseFloat(row.Downtime_Minutes) || 0), 0);
+            const avgDowntime = globalState.data.length > 0 ? sumDowntime / globalState.data.length : 0;
+
+            const kpiGrid = document.getElementById('kpiGrid');
+            kpiGrid.innerHTML = `
+                <div class="kpi-card" id="kpi-quantity" title="Total Production Quantity Produced">
+                    <div class="kpi-label">📦 Quantity Produced</div>
+                    <div class="kpi-value">${Math.round(sumQuantity).toLocaleString()}</div>
+                </div>
+                <div class="kpi-card" id="kpi-defects" title="Total Defects Found">
+                    <div class="kpi-label">⚠️ Defects</div>
+                    <div class="kpi-value">${Math.round(sumDefects).toLocaleString()}</div>
+                </div>
+                <div class="kpi-card" id="kpi-plan" title="Total Production Plan">
+                    <div class="kpi-label">📋 Production Plan</div>
+                    <div class="kpi-value">${Math.round(sumPlan).toLocaleString()}</div>
+                </div>
+                <div class="kpi-card" id="kpi-efficiency" title="Efficiency = (Actual/Plan) × 100">
+                    <div class="kpi-label">⚡ Efficiency</div>
+                    <div class="kpi-value">${calcEfficiency.toFixed(2)}%</div>
+                </div>
+                <div class="kpi-card" id="kpi-revenue" title="Calculated from Production Actual">
+                    <div class="kpi-label">📊 Output</div>
+                    <div class="kpi-value">${Math.round(sumQuantity).toLocaleString()}</div>
+                </div>
+                <div class="kpi-card" id="kpi-downtime" title="Average Downtime in Minutes">
+                    <div class="kpi-label">⏱️ Avg Downtime</div>
+                    <div class="kpi-value">${avgDowntime.toFixed(1)}m</div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // CHART MANAGEMENT
+        // ============================================
+        function updateAllCharts() {
+            createOverviewCharts();
+            createProductionCharts();
+            createQualityCharts();
+            createEfficiencyCharts();
+            applyChartVisibility();
+        }
+
+        function clearCharts() {
+            Object.values(globalState.allCharts).forEach(chart => {
+                if (chart) chart.destroy();
+            });
+            globalState.allCharts = {};
+            
+            document.getElementById('overviewCharts').innerHTML = '';
+            document.getElementById('productionCharts').innerHTML = '';
+            document.getElementById('qualityCharts').innerHTML = '';
+            document.getElementById('efficiencyCharts').innerHTML = '';
+        }
+
+        function createChartBox(container, title, canvasId) {
+            const box = document.createElement('div');
+            box.className = 'chart-box';
+            box.id = `box-${canvasId}`;
+            
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'chart-title';
+            titleDiv.textContent = title;
+            box.appendChild(titleDiv);
+            
+            const canvas = document.createElement('canvas');
+            canvas.id = canvasId;
+            canvas.style.cssText = 'min-height: 300px; max-height: 400px; width: 100%;';
+            canvas.width = 600;
+            canvas.height = 400;
+            box.appendChild(canvas);
+            
+            container.appendChild(box);
+        }
+
+        function createOrUpdateChart(canvasId, config) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            if (globalState.allCharts[canvasId]) {
+                globalState.allCharts[canvasId].destroy();
+            }
+
+            globalState.allCharts[canvasId] = new Chart(canvas, config);
+        }
+
+        function createOverviewCharts() {
+            const container = document.getElementById('overviewCharts');
+            container.innerHTML = '';
+
+            if (!globalState.data || globalState.data.length === 0) {
+                container.innerHTML = '<div style="padding: 40px; text-align: center; color: #999;">No data available</div>';
+                return;
+            }
+
+            // Plan vs Actual
+            createChartBox(container, '📊 Plan vs Actual', 'planVsActualChart');
+            const productGroups = {};
+            globalState.data.forEach(row => {
+                if (!productGroups[row.Product]) {
+                    productGroups[row.Product] = { plan: 0, actual: 0 };
+                }
+                productGroups[row.Product].plan += parseFloat(row.Production_Plan) || 0;
+                productGroups[row.Product].actual += parseFloat(row.Production_Actual) || 0;
+            });
+
+            const products = Object.keys(productGroups).slice(0, 5);
+            createOrUpdateChart('planVsActualChart', {
+                type: 'bar',
+                data: {
+                    labels: products,
+                    datasets: [
+                        {
+                            label: 'Plan',
+                            data: products.map(p => productGroups[p].plan),
+                            backgroundColor: colors.blue,
+                            borderColor: colors.blue,
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Actual',
+                            data: products.map(p => productGroups[p].actual),
+                            backgroundColor: colors.green,
+                            borderColor: colors.green,
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'bottom' }, datalabels: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Production Trend
+            createChartBox(container, '📈 Production Trend (by Date)', 'productionTrendChart');
+            const dateGroups = {};
+            const dateSupervisors = {};
+            globalState.data.forEach(row => {
+                const date = row.Date;
+                if (!dateGroups[date]) {
+                    dateGroups[date] = 0;
+                    dateSupervisors[date] = new Set();
+                }
+                dateGroups[date] += parseFloat(row.Production_Actual) || 0;
+                if (row.Supervisor) dateSupervisors[date].add(row.Supervisor);
+            });
+
+            const dates = Object.keys(dateGroups).sort();
+            createOrUpdateChart('productionTrendChart', {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Daily Production',
+                        data: dates.map(d => dateGroups[d]),
+                        borderColor: colors.blue,
+                        backgroundColor: 'rgba(0, 102, 204, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        datalabels: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: function(context) {
+                                    const date = dates[context.dataIndex];
+                                    const supervisorsList = Array.from(dateSupervisors[date] || []).join(', ');
+                                    return 'Supervisors: ' + (supervisorsList || 'N/A');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Defect Trend
+            createChartBox(container, '⚠️ Defect Trend', 'defectTrendChart');
+            const defectsByDate = {};
+            const defectSupervisors = {};
+            globalState.data.forEach(row => {
+                const date = row.Date;
+                if (!defectsByDate[date]) {
+                    defectsByDate[date] = 0;
+                    defectSupervisors[date] = new Set();
+                }
+                defectsByDate[date] += parseFloat(row.Defects) || 0;
+                if (row.Supervisor) defectSupervisors[date].add(row.Supervisor);
+            });
+
+            const defectDates = Object.keys(defectsByDate).sort();
+            createOrUpdateChart('defectTrendChart', {
+                type: 'line',
+                data: {
+                    labels: defectDates,
+                    datasets: [{
+                        label: 'Daily Defects',
+                        data: defectDates.map(d => defectsByDate[d]),
+                        borderColor: colors.red,
+                        backgroundColor: 'rgba(244, 67, 54, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        datalabels: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: function(context) {
+                                    const date = defectDates[context.dataIndex];
+                                    const supervisorsList = Array.from(defectSupervisors[date] || []).join(', ');
+                                    return 'Supervisors: ' + (supervisorsList || 'N/A');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Efficiency Trend
+            createChartBox(container, '⚡ Efficiency Trend', 'efficiencyTrendChart');
+            const effByDate = {};
+            const effSupervisors = {};
+            globalState.data.forEach(row => {
+                const date = row.Date;
+                if (!effByDate[date]) {
+                    effByDate[date] = { actual: 0, plan: 0 };
+                    effSupervisors[date] = new Set();
+                }
+                effByDate[date].actual += parseFloat(row.Production_Actual) || 0;
+                effByDate[date].plan += parseFloat(row.Production_Plan) || 0;
+                if (row.Supervisor) effSupervisors[date].add(row.Supervisor);
+            });
+
+            const effDates = Object.keys(effByDate).sort();
+            const avgEff = effDates.map(d => effByDate[d].plan > 0 ? ((effByDate[d].actual / effByDate[d].plan) * 100) : 0);
+            
+            createOrUpdateChart('efficiencyTrendChart', {
+                type: 'line',
+                data: {
+                    labels: effDates,
+                    datasets: [{
+                        label: 'Daily Efficiency (%)',
+                        data: avgEff,
+                        borderColor: colors.green,
+                        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        datalabels: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const date = effDates[context.dataIndex];
+                                    return `Efficiency: ${context.parsed.y.toFixed(2)}%`;
+                                },
+                                afterLabel: function(context) {
+                                    const date = effDates[context.dataIndex];
+                                    const supervisorsList = Array.from(effSupervisors[date] || []).join(', ');
+                                    return 'Supervisors: ' + (supervisorsList || 'N/A');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createProductionCharts() {
+            const container = document.getElementById('productionCharts');
+            container.innerHTML = '';
+
+            if (!globalState.data || globalState.data.length === 0) return;
+
+            createChartBox(container, '🔄 Production by Shift', 'shiftChart');
+            const shiftData = {};
+            globalState.data.forEach(row => {
+                const shift = row.Shift;
+                if (!shiftData[shift]) shiftData[shift] = 0;
+                shiftData[shift] += parseFloat(row.Production_Actual) || 0;
+            });
+
+            const shifts = Object.keys(shiftData);
+            createOrUpdateChart('shiftChart', {
+                type: 'doughnut',
+                data: {
+                    labels: shifts,
+                    datasets: [{
+                        data: shifts.map(s => shiftData[s]),
+                        backgroundColor: [colors.blue, colors.cyan, colors.green, colors.orange],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'bottom' }, datalabels: { display: false } }
+                }
+            });
+
+            createChartBox(container, '⚙️ Production by Category', 'categoryChart');
+            const catData = {};
+            globalState.data.forEach(row => {
+                const cat = row.Category;
+                if (!catData[cat]) catData[cat] = 0;
+                catData[cat] += parseFloat(row.Production_Actual) || 0;
+            });
+
+            const cats = Object.keys(catData);
+            createOrUpdateChart('categoryChart', {
+                type: 'bar',
+                data: {
+                    labels: cats,
+                    datasets: [{
+                        label: 'Production Quantity',
+                        data: cats.map(c => catData[c]),
+                        backgroundColor: colors.blue,
+                        borderColor: colors.blue,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'bottom' }, datalabels: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        function createQualityCharts() {
+            const container = document.getElementById('qualityCharts');
+            container.innerHTML = '';
+
+            if (!globalState.data || globalState.data.length === 0) return;
+
+            createChartBox(container, '🎯 Defect Rate by Supervisor', 'supervisorChart');
+            const supData = {};
+            globalState.data.forEach(row => {
+                const sup = row.Supervisor;
+                if (!supData[sup]) supData[sup] = { actual: 0, defects: 0 };
+                supData[sup].actual += parseFloat(row.Production_Actual) || 0;
+                supData[sup].defects += parseFloat(row.Defects) || 0;
+            });
+
+            const sups = Object.keys(supData).slice(0, 8);
+            const defectRates = sups.map(s => ((supData[s].defects / supData[s].actual) * 100).toFixed(2));
+            
+            createOrUpdateChart('supervisorChart', {
+                type: 'bar',
+                data: {
+                    labels: sups,
+                    datasets: [{
+                        label: 'Defect Rate (%)',
+                        data: defectRates,
+                        backgroundColor: colors.red,
+                        borderColor: colors.red,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        datalabels: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const supervisor = sups[context.dataIndex];
+                                    const actual = supData[supervisor].actual;
+                                    const defects = supData[supervisor].defects;
+                                    return `${supervisor}: ${defects}/${actual} Defects (${context.parsed.y.toFixed(2)}%)`;
+                                }
+                            }
+                        }
+                    },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        function createEfficiencyCharts() {
+            const container = document.getElementById('efficiencyCharts');
+            container.innerHTML = '';
+
+            if (!globalState.data || globalState.data.length === 0) return;
+
+            createChartBox(container, '⏱️ Downtime Analysis', 'downtimeChart');
+            const downtimeByShift = {};
+            globalState.data.forEach(row => {
+                const shift = row.Shift;
+                if (!downtimeByShift[shift]) downtimeByShift[shift] = 0;
+                downtimeByShift[shift] += parseFloat(row.Downtime_Minutes) || 0;
+            });
+
+            const shifts = Object.keys(downtimeByShift);
+            createOrUpdateChart('downtimeChart', {
+                type: 'bar',
+                data: {
+                    labels: shifts,
+                    datasets: [{
+                        label: 'Total Downtime (minutes)',
+                        data: shifts.map(s => downtimeByShift[s]),
+                        backgroundColor: colors.orange,
+                        borderColor: colors.orange,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'bottom' }, datalabels: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            createChartBox(container, '📊 Efficiency Distribution', 'efficiencyChart');
+            const effRanges = { '< 95%': 0, '95-98%': 0, '98-99%': 0, '> 99%': 0 };
+            globalState.data.forEach(row => {
+                const eff = parseFloat(row.Efficiency_Percent) || 0;
+                if (eff < 95) effRanges['< 95%']++;
+                else if (eff < 98) effRanges['95-98%']++;
+                else if (eff < 99) effRanges['98-99%']++;
+                else effRanges['> 99%']++;
+            });
+
+            createOrUpdateChart('efficiencyChart', {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(effRanges),
+                    datasets: [{
+                        data: Object.values(effRanges),
+                        backgroundColor: [colors.red, colors.orange, colors.cyan, colors.green],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'bottom' }, datalabels: { display: false } }
+                }
+            });
+        }
+
+        // ============================================
+        // CHART VISIBILITY
+        // ============================================
+        function applyChartVisibility() {
+            // Apply KPI visibility
+            const kpiGrid = document.getElementById('kpiGrid');
+            const anyKpiShown = Object.keys(chartVisibility).some(k => k.startsWith('chart-kpi') && chartVisibility[k]);
+            if (kpiGrid) {
+                kpiGrid.style.display = anyKpiShown ? 'grid' : 'none';
+            }
+            
+            // Chart ID mappings
+            const chartMappings = {
+                'chart-planVsActual': 'box-planVsActualChart',
+                'chart-productTrend': 'box-productionTrendChart',
+                'chart-defectTrend': 'box-defectTrendChart',
+                'chart-efficiencyTrend': 'box-efficiencyTrendChart',
+                'chart-shiftWise': 'box-shiftWiseChart',
+                'chart-categoryComparison': 'box-categoryComparisonChart',
+                'chart-supervisorDefectRate': 'box-supervisorDefectRateChart',
+                'chart-downtimeTrend': 'box-downtimeTrendChart',
+                'chart-efficiencyDistribution': 'box-efficiencyDistributionChart'
+            };
+            
+            // Apply visibility to chart boxes
+            Object.entries(chartMappings).forEach(([key, boxId]) => {
+                const box = document.getElementById(boxId);
+                const isVisible = chartVisibility[key] !== false;
+                if (box) {
+                    box.style.display = isVisible ? 'block' : 'none';
+                }
+            });
+            
+            console.log('✅ Chart visibility updated');
+        }
+
+        function toggleChartSelector() {
+            const modal = document.getElementById('chartOptionsModal');
+            if (modal) {
+                modal.classList.toggle('show');
+                console.log('📊 Chart selector toggled');
+            }
+        }
+
+        function updateChartSelection() {
+            console.log('🔄 Updating chart selection...');
+            // Update all checkboxes
+            Object.keys(chartVisibility).forEach(key => {
+                const checkbox = document.getElementById(key);
+                if (checkbox) {
+                    chartVisibility[key] = checkbox.checked;
+                }
+            });
+            
+            // Apply visibility changes
+            applyChartVisibility();
+            console.log('✅ Chart selection updated');
+        }
+
+        // ============================================
+        // DISPATCH DATA
+        // ============================================
+        function getFilteredDispatchData() {
+            if (!globalState.dispatchData) return [];
+            
+            return globalState.dispatchData.filter(row => {
+                if (globalState.product !== 'all' && row.Product !== globalState.product) return false;
+                return true;
+            });
+        }
+
+        function populateDispatchTable(dispatchData) {
+            const tableBody = document.getElementById('dispatchTableBody');
+            if (!tableBody) return;
+
+            tableBody.innerHTML = '';
+
+            if (!dispatchData || dispatchData.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #999; padding: 40px;">No dispatch records</td></tr>';
+                return;
+            }
+
+            dispatchData.forEach(record => {
+                const row = document.createElement('tr');
+                
+                let statusClass = 'status-badge status-pending';
+                const status = (record.Status || '').toLowerCase();
+                
+                if (status.includes('dispatched')) {
+                    statusClass = 'status-badge status-dispatched';
+                } else if (status.includes('delivered')) {
+                    statusClass = 'status-badge status-delivered';
+                } else if (status.includes('overdue')) {
+                    statusClass = 'status-badge status-overdue';
+                }
+
+                row.innerHTML = `
+                    <td>${record.No || '-'}</td>
+                    <td>${record.Location || '-'}</td>
+                    <td>${record.Product || '-'}</td>
+                    <td>${record.Rack_Qty || '-'}</td>
+                    <td><span class="${statusClass}">${record.Status || '-'}</span></td>
+                    <td>${record.Serial_Numbers || '-'}</td>
+                    <td>${record.Dispatched_Date || '-'}</td>
+                    <td>${record.Delivered_Date || '-'}</td>
+                    <td>${record.Remarks || '-'}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        function updateDispatchTotal() {
+            const filtered = getFilteredDispatchData();
+            const total = filtered.reduce((sum, row) => sum + (parseInt(row.Rack_Qty) || 0), 0);
+            const totalEl = document.getElementById('dispatchTotal');
+            if (totalEl) totalEl.textContent = total.toLocaleString();
+        }
+
+        // ============================================
+        // UI FUNCTIONS
+        // ============================================
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) selectedTab.style.display = 'block';
+
+            // Update button states
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Close chart selector modal
+            const modal = document.getElementById('chartOptionsModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        async function shareDashboard() {
+            try {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '⏳ Capturing...';
+                btn.disabled = true;
+
+                // Close modal if open
+                const modal = document.getElementById('chartOptionsModal');
+                if (modal) modal.classList.remove('show');
+                
+                // Get container
+                const container = document.querySelector('.container');
+                if (!container) throw new Error('Container not found');
+
+                // Disable interactions
+                container.style.pointerEvents = 'none';
+
+                // Wait a bit for rendering
+                await new Promise(resolve => setTimeout(resolve, 500));
+
+                // Capture with html2canvas
+                const canvas = await html2canvas(container, {
+                    backgroundColor: '#ffffff',
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    allowTaint: true,
+                    windowHeight: Math.max(container.scrollHeight, 1200),
+                    windowWidth: 1920
+                });
+
+                // Restore interactions
+                container.style.pointerEvents = 'auto';
+
+                btn.textContent = '📤 Sharing...';
+
+                // Convert to blob and share
+                canvas.toBlob(async (blob) => {
+                    try {
+                        // Try Web Share API first
+                        if (navigator.share && navigator.canShare && navigator.canShare({ files: [new File([blob], 'dashboard.png')] })) {
+                            const file = new File([blob], `MIS-Dashboard-${new Date().toISOString().split('T')[0]}.png`, { type: 'image/png' });
+                            await navigator.share({
+                                files: [file],
+                                title: 'Manufacturing MIS Dashboard',
+                                text: 'Dashboard Snapshot - ' + new Date().toLocaleDateString()
+                            });
+                            btn.textContent = '✅ Shared!';
+                        } else {
+                            // Fallback to download
+                            downloadDashboardImage(blob);
+                            btn.textContent = '✅ Downloaded!';
+                        }
+                        
+                        setTimeout(() => {
+                            btn.textContent = originalText;
+                            btn.disabled = false;
+                        }, 2000);
+                    } catch (err) {
+                        console.log('Share cancelled or failed, downloading instead:', err.message);
+                        downloadDashboardImage(blob);
+                        btn.textContent = originalText;
+                        btn.disabled = false;
+                    }
+                }, 'image/png', 0.95);
+            } catch (err) {
+                console.error('Dashboard capture error:', err);
+                const btn = event.target;
+                btn.textContent = '❌ Error: ' + err.message.substring(0, 10);
+                setTimeout(() => {
+                    btn.textContent = '📤 Share';
+                    btn.disabled = false;
+                }, 2000);
+            }
+        }
+
+        function downloadDashboardImage(blob) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            const timestamp = new Date().toISOString().split('T')[0];
+            const time = new Date().toLocaleTimeString().replace(/:/g, '-');
+            link.download = `MIS-Dashboard-${timestamp}-${time}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 100);
+            console.log('✅ Dashboard image downloaded:', link.download);
+        }
+
+        // ============================================
+        // TIME UPDATES
+        // ============================================
+        function updateDateTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-US', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const timeStr = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const el = document.getElementById('dateTime');
+            if (el) el.textContent = `${dateStr} ${timeStr}`;
+        }
+
+        function updateWatermarkTime() {
+            const now = new Date();
+            const timestamp = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const dateStr = now.toLocaleDateString('en-US', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+            const el = document.getElementById('lastUpdate');
+            if (el) el.textContent = `Last Updated: ${dateStr} ${timestamp}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Kanpur,SMT Component A,120,Dispatched,A-001-120,27-02-2026,01-03-2026,Delivered
+2,Lucknow,SMT Component B,110,Pending,B-121-230,28-02-2026,,In transit
+3,Varanasi,SMT Component C,100,Delivered,C-231-330,25-02-2026,28-02-2026,Quality OK
+4,Allahabad,SMT Component D,115,Dispatched,D-331-445,01-03-2026,05-03-2026,Received
+5,Delhi,SMT Component E,105,Pending,E-446-550,28-02-2026,,Expected 06-03
+6,Gurgaon,SMT Component A,120,Delivered,A-551-670,20-02-2026,26-02-2026,Verified
+7,Noida,SMT Component B,110,Pending,B-671-780,02-03-2026,,Warehouse
+8,Faridabad,SMT Component C,100,Dispatched,C-781-880,03-03-2026,07-03-2026,Express
+9,Agra,SMT Component D,115,Overdue,D-881-995,15-02-2026,,Tracking
+10,Mathura,SMT Component E,105,Delivered,E-996-1100,23-02-2026,28-02-2026,Final

@@ -1,0 +1,11 @@
+No,Location,Product,Rack_Qty,Status,Serial_Numbers,Dispatched_Date,Delivered_Date,Remarks
+1,Mumbai,Prismatic Cell 50Ah,110,Dispatched,50A-001-110,27-02-2026,01-03-2026,Successfully delivered
+2,Pune,Prismatic Cell 75Ah,105,Pending,75A-111-215,28-02-2026,,In warehouse
+3,Bangalore,Prismatic Cell 100Ah,100,Delivered,100A-216-315,25-02-2026,28-02-2026,Verified
+4,Hyderabad,Prismatic Cell 50Ah,115,Dispatched,50A-316-430,01-03-2026,05-03-2026,Received
+5,Chennai,Prismatic Cell 75Ah,95,Pending,75A-431-525,28-02-2026,,Regional hub
+6,Kolkata,Prismatic Cell 100Ah,105,Delivered,100A-526-630,21-02-2026,26-02-2026,Storage logged
+7,Delhi,Prismatic Cell 50Ah,110,Pending,50A-631-740,02-03-2026,,Warehouse confirmed
+8,Gurgaon,Prismatic Cell 75Ah,100,Dispatched,75A-741-840,03-03-2026,07-03-2026,On time
+9,Noida,Prismatic Cell 100Ah,95,Overdue,100A-841-935,16-02-2026,,Under review
+10,Faridabad,Prismatic Cell 50Ah,110,Delivered,50A-936-1045,24-02-2026,01-03-2026,Final checks
